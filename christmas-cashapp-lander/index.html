@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Opening...</title>
+<link rel="icon" href="favicon.png" type="image/png">
+<style>
+:root{--bg:#0a0a0a;--text:#fff;--muted:#a1a1aa;--green:#00d632;--red:#ef4444;--gold:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text)}
+.snow{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.18) 1.5px,transparent 1.5px);background-size:40px 40px;animation:fall 8s linear infinite;z-index:0}
+@keyframes fall{to{background-position:0 400px}}
+.popout{min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0%,rgba(239,68,68,.35),transparent 55%),var(--bg);text-align:center;padding:24px;position:relative}
+.wrap{width:100%;max-width:420px;position:relative;z-index:1}
+.logo{width:72px;height:72px;border-radius:16px;margin:0 auto 16px;display:block}
+h1{margin:0 0 12px;font-size:40px;font-weight:800}
+.status{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--green);font-size:13px;font-weight:700;letter-spacing:.08em;margin-bottom:20px}
+.dot{width:8px;height:8px;background:var(--green);border-radius:50%;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#fff;color:#111;text-decoration:none;border-radius:999px;padding:18px 24px;font-size:17px;font-weight:800;box-shadow:0 0 40px rgba(255,255,255,.25);border:none;cursor:pointer}
+.lander{min-height:100svh;padding:20px 16px 40px;background:radial-gradient(ellipse at 50% 0%,rgba(239,68,68,.22),transparent 50%),var(--bg);position:relative}
+.column{max-width:420px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.pill{display:inline-block;background:rgba(251,191,36,.12);color:var(--gold);border:1px solid rgba(251,191,36,.3);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;margin-bottom:14px}
+.lander h1{font-size:32px;font-weight:800;line-height:1.1;margin:0 0 10px}
+.lander h1 span{color:var(--red)}
+.sub{color:var(--muted);font-size:15px;line-height:1.45;margin:0 0 20px}
+.reward{background:linear-gradient(135deg,#1f2937,#111827);border:1px solid rgba(0,214,50,.4);border-radius:16px;padding:18px;margin-bottom:18px;box-shadow:0 0 30px rgba(0,214,50,.15)}
+.amount{font-size:48px;font-weight:800;margin:6px 0;color:#fff}
+.amount span{font-size:22px;color:#fca5a5}
+.notes{font-size:12px;color:var(--muted);margin:10px 0 18px}
+.steps h2{font-size:13px;color:var(--muted);letter-spacing:.08em;margin:0 0 12px}
+.step{display:flex;gap:10px;margin-bottom:12px;font-size:14px;text-align:left}
+.num{width:22px;height:22px;background:#27272a;border-radius:50%;display:grid;place-items:center;font-size:12px;flex-shrink:0}
+.disclaimer{font-size:11px;color:#71717a;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="snow"></div>
+<div id="app"></div>
+<script>
+const SPONSOR='https://giftclick.org/?offer_id=6168&aff_id=20355';
+let stage='popout';
+function render(){
+  const app=document.getElementById('app');
+  if(stage==='popout'){
+    app.innerHTML=`<div class="popout"><div class="wrap">
+      <img src="logo.png" alt="Cash App" class="logo">
+      <h1>Opening...</h1>
+      <div class="status"><span class="dot"></span> PREPARING...</div>
+      <p style="color:#a1a1aa;margin:0 0 28px">If your browser doesn't open automatically,<br>tap below to continue.</p>
+      <button class="btn" onclick="go()">🎁 OPEN NOW →</button>
+    </div></div>`;
+    setTimeout(go,700);
+    return;
+  }
+  app.innerHTML=`<div class="lander"><div class="column">
+    <img src="logo.png" alt="Cash App" class="logo">
+    <div class="pill">🎄 CHRISTMAS $750 REWARD · SPONSOR OFFER</div>
+    <h1>Unlock Your<br><span>$750 Cash App Reward</span></h1>
+    <p class="sub">Christmas payday? 🎁 Continue to our sponsor's reward offer to claim your holiday reward.</p>
+    <div class="reward">
+      <div style="font-size:13px;color:#a1a1aa">Available Reward</div>
+      <div class="amount"><span>$</span>750</div>
+      <div style="font-size:13px;color:var(--gold)">Christmas Special</div>
+    </div>
+    <a class="btn" href="${SPONSOR}" rel="sponsored noopener noreferrer">Continue to Sponsor Offer →</a>
+    <p class="notes">Sponsor terms apply · Reward not guaranteed</p>
+    <div class="steps">
+      <h2>HOW IT WORKS</h2>
+      <div class="step"><div class="num">1</div><div>Review the sponsor offer and eligibility.</div></div>
+      <div class="step"><div class="num">2</div><div>Complete any required steps on the sponsor site.</div></div>
+      <div class="step"><div class="num">3</div><div>Follow the sponsor’s instructions for your reward.</div></div>
+    </div>
+    <p class="disclaimer">Independent promoter. Not affiliated with Cash App. Rewards are determined by the sponsor and may require completing offers.</p>
+  </div></div>`;
+}
+function go(){stage='lander';render()}
+window.go=go;
+render();
+</script>
+</body>
+</html>
